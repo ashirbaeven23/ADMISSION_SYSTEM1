@@ -1,0 +1,192 @@
+{% extends "base_public.html" %}
+{% load static %}
+
+{% block title %}О колледже - {{ settings.INSTITUTION_NAME }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3">О колледже</h1>
+        <p class="lead mb-0">История, миссия и достижения нашего учебного заведения</p>
+    </div>
+</section>
+
+<!-- Content Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-6 mb-4">
+                <img src="{% static 'images/college_building.jpg' %}" alt="Колледж" class="img-fluid rounded-4 shadow">
+            </div>
+            <div class="col-lg-6">
+                <h2 class="fw-bold mb-4">Добро пожаловать в {{ settings.INSTITUTION_NAME }}!</h2>
+                <p class="lead mb-4">Наш колледж — это место, где начинаются успешные карьеры и рождаются профессионалы своего дела.</p>
+                
+                <div class="mb-4">
+                    <h5 class="fw-bold mb-3">Наша миссия</h5>
+                    <p>Обеспечить качественное среднее профессиональное образование, подготовить конкурентоспособных специалистов, способных успешно работать в современных условиях и постоянно развиваться.</p>
+                </div>
+                
+                <div class="mb-4">
+                    <h5 class="fw-bold mb-3">Наши ценности</h5>
+                    <ul>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Качество образования</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Инновационные подходы</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Практическая направленность</li>
+                        <li><i class="bi bi-check-circle-fill text-success me-2"></i>Развитие личности</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="fw-bold mb-4 text-center">История колледжа</h2>
+                <div class="card">
+                    <div class="card-body">
+                        <p class="lead">Основан в 1995 году как техникум по подготовке специалистов в области экономики и информационных технологий.</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center">
+                                    <div class="display-4 fw-bold text-primary">1995</div>
+                                    <p class="mb-0">Год основания</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center">
+                                    <div class="display-4 fw-bold text-primary">5000+</div>
+                                    <p class="mb-0">Выпускников</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center">
+                                    <div class="display-4 fw-bold text-primary">95%</div>
+                                    <p class="mb-0">Трудоустройство</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <h5 class="fw-bold mb-3">Ключевые этапы развития:</h5>
+                        <div class="timeline">
+                            <div class="mb-3">
+                                <h6 class="fw-bold">1995-2000</h6>
+                                <p>Период становления, открытие первых специальностей</p>
+                            </div>
+                            <div class="mb-3">
+                                <h6 class="fw-bold">2000-2010</h6>
+                                <p>Расширение материально-технической базы, открытие новых направлений</p>
+                            </div>
+                            <div class="mb-3">
+                                <h6 class="fw-bold">2010-2020</h6>
+                                <p>Внедрение инновационных образовательных технологий, международное сотрудничество</p>
+                            </div>
+                            <div class="mb-3">
+                                <h6 class="fw-bold">2020-настоящее время</h6>
+                                <p>Цифровая трансформация, развитие онлайн-обучения, новые специальности</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="fw-bold mb-4 text-center">Наши достижения</h2>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 text-center">
+                            <div class="card-body">
+                                <div class="display-1 fw-bold text-primary mb-3">🏆</div>
+                                <h5 class="card-title">Лауреат премии</h5>
+                                <p class="card-text">Победитель конкурса "Лучший колледж года" 2024</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 text-center">
+                            <div class="card-body">
+                                <div class="display-1 fw-bold text-primary mb-3">🎓</div>
+                                <h5 class="card-title">Выпускники</h5>
+                                <p class="card-text">Более 5000 успешных выпускников по всей России</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 text-center">
+                            <div class="card-body">
+                                <div class="display-1 fw-bold text-primary mb-3">💼</div>
+                                <h5 class="card-title">Партнеры</h5>
+                                <p class="card-text">Сотрудничество с 50+ ведущими компаниями</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-12">
+                <h2 class="fw-bold mb-4 text-center">Наши преподаватели</h2>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center">
+                                    <div class="display-1 fw-bold text-primary mb-2">👨‍🏫</div>
+                                    <h5 class="fw-bold">85%</h5>
+                                    <p class="text-muted mb-0">Преподавателей с ученой степенью</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center">
+                                    <div class="display-1 fw-bold text-primary mb-2">💼</div>
+                                    <h5 class="fw-bold">90%</h5>
+                                    <p class="text-muted mb-0">Практикующих специалистов</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center">
+                                    <div class="display-1 fw-bold text-primary mb-2">🏆</div>
+                                    <h5 class="fw-bold">15+</h5>
+                                    <p class="text-muted mb-0">Лауреатов премий в области образования</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <h5 class="fw-bold mb-3">Наши преимущества:</h5>
+                        <ul>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Опытные преподаватели с практическим опытом работы</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Малые группы (до 15 человек)</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Индивидуальный подход к каждому студенту</li>
+                            <li><i class="bi bi-check-circle-fill text-success me-2"></i>Постоянное повышение квалификации преподавателей</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-4">Хотите узнать больше?</h2>
+        <p class="lead mb-4">Приглашаем вас на день открытых дверей или индивидуальную экскурсию по колледжу</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{% url 'contacts' %}" class="btn btn-light btn-lg px-5">
+                <i class="bi bi-telephone me-2"></i>Связаться
+            </a>
+            <a href="{% url 'apply' %}" class="btn btn-warning btn-lg px-5">
+                <i class="bi bi-pencil-square me-2"></i>Подать заявку
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

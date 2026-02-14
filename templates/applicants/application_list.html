@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}Список заявок - {{ settings.INSTITUTION_NAME }}{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12 d-flex justify-content-between align-items-center">
+        <div>
+            <h2><i class="bi bi-clipboard-check me-2"></i>Список заявок</h2>
+            <p class="text-muted mb-0">Всего: <strong>{{ applications.count }}</strong> заявок</p>
+        </div>
+        {% if user.profile.role == 'admin' or user.profile.role == 'curator' or user.profile.role == 'operator' %}
+        <a href="{% url 'applicants:apply' %}" class="btn btn-success">
+            <i class="bi bi-plus-lg me-1"></i>Подать заявку
+        </a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="card mb-4">
+    <div class="card-header bg-light">
+        <h5 class="mb-0"><i class="bi bi-funnel me-2"></i>Фильтры</h5>
+    </div>
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-3">
+                <label class="form-label">Статус</label>
+                <select name="status" class="form-select">
+                    <option value="">Все</option>
+                    <option value="submitted" {% if selected_status == 'submitted' %}selected{% endif %}>Подана</option>
+                    <option value="review" {% if selected_status == 'review' %}selected{% endif %}>На проверке</option>
+                    <option value="approved" {% if selected_status == 'approved' %}selected{% endif %}>Одобрена</option>
+                    <option value="rejected" {% if selected_status == 'rejected' %}selected{% endif %}>Отклонена</option>
+                    <option value="registered" {% if selected_status == 'registered' %}selected{% endif %}>Зарегистрирована</option>
+                </select>
+            </div>
+            
+            <div class="col-md-3">
+                <label class="form-label">Специальность</label>
+                <select name="speciality" class="form-select">
+                    <option value="">Все</option>
+                    {% for speciality in specialities %}
+                    <option value="{{ speciality.id }}" {% if selected_speciality == speciality.id|stringformat:"i" %}selected{% endif %}>
+                        {{ speciality.code }} - {{ speciality.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div class="col-md-3">
+                <label class="form-label">Форма обучения</label>
+                <select name="funding_type" class="form-select">
+                    <option value="">Все</option>
+                    <option value="budget" {% if request.GET.funding_type == 'budget' %}selected{% endif %}>Бюджет</option>
+                    <option value="contract" {% if request.GET.funding_type == 'contract' %}selected{% endif %}>Контракт</option>
+                </select>
+            </div>
+            
+            <div class="col-md-3 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-search me-1"></i>Применить
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Table -->
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>№ заявки</th>
+                        <th>ФИО</th>
+                        <th>Специальность</th>
+                        <th>Баллы</th>
+                        <th>Форма</th>
+                        <th>Статус</th>
+                        <th>Дата</th>
+                        <th class="text-center">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for application in applications %}
+                    <tr>
+                        <td><small class="text-muted">{{ application.application_number }}</small></td>
+                        <td>
+                            <strong>{{ application.last_name }} {{ application.first_name|first }}.</strong>
+                            {% if application.middle_name %}{{ application.middle_name|first }}.{% endif %}
+                        </td>
+                        <td>
+                            <small>{{ application.speciality.code }}</small><br>
+                            <small class="text-muted">{{ application.speciality.name|truncatechars:30 }}</small>
+                        </td>
+                        <td>
+                            <span class="badge bg-primary">{{ application.total_score }}</span>
+                        </td>
+                        <td>
+                            {% if application.funding_type == 'budget' %}
+                            <span class="badge bg-success">Бюджет</span>
+                            {% else %}
+                            <span class="badge bg-info text-dark">Контракт</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="{{ application.get_status_badge_class }} fs-7">
+                                {{ application.get_status_display }}
+                            </span>
+                        </td>
+                        <td><small>{{ application.created_at|date:"d.m.Y" }}</small></td>
+                        <td class="text-center">
+                            <div class="btn-group btn-group-sm">
+                                <a href="{% url 'applicants:application_detail' application.pk %}" class="btn btn-info" title="Просмотр">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                {% if user.profile.role == 'admin' or user.profile.role == 'curator' %}
+                                <a href="{% url 'applicants:review_application' application.pk %}" class="btn btn-warning" title="Обработать">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center py-5">
+                            <div class="text-muted">
+                                <i class="bi bi-inbox fs-1 mb-2 d-block"></i>
+                                <p class="mb-0">Нет заявок</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Pagination -->
+{% if is_paginated %}
+<nav aria-label="Страницы" class="mt-4">
+    <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+        <li class="page-item">
+            <a class="page-link" href="?page=1{% for key,value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
+                <i class="bi bi-chevron-double-left"></i>
+            </a>
+        </li>
+        <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% for key,value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
+                <i class="bi bi-chevron-left"></i>
+            </a>
+        </li>
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+            {% if page_obj.number == num %}
+            <li class="page-item active">
+                <span class="page-link">{{ num }}</span>
+            </li>
+            {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ num }}{% for key,value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">{{ num }}</a>
+            </li>
+            {% endif %}
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+        <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.next_page_number }}{% for key,value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
+                <i class="bi bi-chevron-right"></i>
+            </a>
+        </li>
+        <li class="page-item">
+            <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}{% for key,value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">
+                <i class="bi bi-chevron-double-right"></i>
+            </a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}

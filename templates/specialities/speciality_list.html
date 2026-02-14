@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Специальности - {{ settings.INSTITUTION_NAME }}{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12 d-flex justify-content-between align-items-center">
+        <div>
+            <h2><i class="bi bi-book-fill me-2"></i>Специальности</h2>
+            <p class="text-muted mb-0">Управление направлениями подготовки</p>
+        </div>
+        {% if user.profile.role == 'admin' %}
+        <a href="{% url 'applicants:speciality_create' %}" class="btn btn-success">
+            <i class="bi bi-plus-lg me-1"></i> Добавить специальность
+        </a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Код</th>
+                        <th>Название</th>
+                        <th class="text-center">Срок</th>
+                        <th class="text-center">Стоимость</th>
+                        <th class="text-center">Бюджет</th>
+                        <th class="text-center">Контракт</th>
+                        <th class="text-center">Занято Б</th>
+                        <th class="text-center">Занято К</th>
+                        <th class="text-center">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for speciality in specialities %}
+                    <tr>
+                        <td><strong>{{ speciality.code }}</strong></td>
+                        <td>{{ speciality.name }}</td>
+                        <td class="text-center">{{ speciality.duration_years }} г.</td>
+                        <td class="text-center">
+                            {% if speciality.tuition_fee > 0 %}
+                            {{ speciality.tuition_fee|intcomma }} ₽
+                            {% else %}
+                            <span class="text-muted">Бесплатно</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-center">{{ speciality.budget_places }}</td>
+                        <td class="text-center">{{ speciality.contract_places }}</td>
+                        <td class="text-center">{{ speciality.budget_filled_count }}</td>
+                        <td class="text-center">{{ speciality.contract_filled_count }}</td>
+                        <td class="text-center">
+                            {% if user.profile.role == 'admin' %}
+                            <div class="btn-group btn-group-sm">
+                                <a href="{% url 'applicants:speciality_update' speciality.pk %}" class="btn btn-warning" title="Редактировать">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a href="{% url 'applicants:speciality_delete' speciality.pk %}" class="btn btn-danger" title="Удалить">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="9" class="text-center py-5">
+                            <div class="text-muted">
+                                <i class="bi bi-inbox fs-1 mb-2 d-block"></i>
+                                <p class="mb-0">Нет специальностей</p>
+                                <small>Добавьте первую специальность</small>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

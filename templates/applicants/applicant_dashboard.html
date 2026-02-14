@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% block title %}Личный кабинет - {{ settings.INSTITUTION_NAME }}{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="bi bi-person-badge-fill me-2"></i>Личный кабинет абитуриента</h2>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Главная</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Личный кабинет</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Main Info -->
+    <div class="col-lg-8 mb-4">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-file-earmark-text me-2"></i>Моя заявка</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-4">
+                    <div>
+                        <h4 class="fw-bold mb-1">{{ application.get_full_name }}</h4>
+                        <p class="text-muted mb-0">Заявка #{{ application.application_number }}</p>
+                    </div>
+                    <span class="{{ application.get_status_badge_class }} fs-5 px-3 py-1">
+                        {{ application.get_status_display }}
+                    </span>
+                </div>
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p class="mb-1"><strong>Специальность:</strong></p>
+                        <p class="text-muted mb-0">{{ application.speciality.code }}<br>{{ application.speciality.name }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-1"><strong>Форма обучения:</strong></p>
+                        <p class="text-muted mb-0">
+                            {% if application.funding_type == 'budget' %}
+                            <span class="badge bg-success">Бюджет</span>
+                            {% else %}
+                            <span class="badge bg-info text-dark">Контракт ({{ application.speciality.tuition_fee|intcomma }} руб./год)</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p class="mb-1"><strong>Баллы ЕГЭ:</strong></p>
+                        <p class="text-muted mb-0">
+                            Математика: {{ application.math_score }}<br>
+                            Русский язык: {{ application.russian_score }}<br>
+                            {% if application.physics_score %}Физика: {{ application.physics_score }}<br>{% endif %}
+                            {% if application.informatics_score %}Информатика: {{ application.informatics_score }}<br>{% endif %}
+                            <strong>Итого: {{ application.total_score }}</strong>
+                        </p>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="mb-1"><strong>Контакты:</strong></p>
+                        <p class="text-muted mb-0">
+                            Телефон: {{ application.phone }}<br>
+                            Email: {{ application.email }}
+                        </p>
+                    </div>
+                </div>
+                
+                {% if application.admin_comment %}
+                <div class="alert alert-info mt-3">
+                    <h6 class="fw-bold mb-1"><i class="bi bi-chat-dots me-2"></i>Комментарий приемной комиссии:</h6>
+                    <p class="mb-0">{{ application.admin_comment }}</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-graph-up-arrow me-2"></i>Конкурсная ситуация</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-light mb-3">
+                    <p class="mb-0">
+                        <strong>Ваше место в конкурсе:</strong> {{ applicant_rank }} из {{ total_applicants }} претендентов на эту специальность
+                    </p>
+                </div>
+                
+                <div class="mb-3">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Ваш балл: {{ application.total_score }}</span>
+                        <strong>{{ application.total_score }}</strong>
+                    </div>
+                    <div class="progress" style="height: 25px;">
+                        <div class="progress-bar bg-primary" role="progressbar" style="width: {% widthratio application.total_score 300 100 %}%;">
+                            {{ application.total_score }}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-warning mb-0">
+                    <h6 class="fw-bold mb-1"><i class="bi bi-info-circle me-2"></i>Информация</h6>
+                    <p class="mb-0 small">
+                        Конкурсные списки обновляются ежедневно в 18:00. Финальные списки будут опубликованы 20 августа 2026 года.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Sidebar -->
+    <div class="col-lg-4 mb-4">
+        <div class="card mb-4">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="bi bi-calendar-check me-2"></i>Важные даты</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                        <small class="text-muted">Подача заявки</small>
+                        <div class="fw-bold">20 июня - 15 августа 2026</div>
+                    </li>
+                    <li class="list-group-item">
+                        <small class="text-muted">Вступительные испытания</small>
+                        <div class="fw-bold">25 июня - 10 августа 2026</div>
+                    </li>
+                    <li class="list-group-item">
+                        <small class="text-muted">Зачисление (бюджет)</small>
+                        <div class="fw-bold text-success">20-25 августа 2026</div>
+                    </li>
+                    <li class="list-group-item">
+                        <small class="text-muted">Зачисление (контракт)</small>
+                        <div class="fw-bold text-info">26-30 августа 2026</div>
+                    </li>
+                    <li class="list-group-item">
+                        <small class="text-muted">Начало занятий</small>
+                        <div class="fw-bold text-primary">1 сентября 2026</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-envelope me-2"></i>Уведомления</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-primary mb-3">
+                    <p class="mb-0">
+                        <i class="bi bi-bell me-2"></i>Проверяйте почту регулярно — на нее будут приходить уведомления об изменении статуса заявки.
+                    </p>
+                </div>
+                
+                <div class="d-grid gap-2">
+                    <a href="mailto:{{ settings.INSTITUTION_EMAIL }}" class="btn btn-outline-primary">
+                        <i class="bi bi-envelope me-2"></i>Написать в приемную комиссию
+                    </a>
+                    <a href="{% url 'check_status' %}?number={{ application.application_number }}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-repeat me-2"></i>Обновить статус
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0"><i class="bi bi-question-circle me-2"></i>Нужна помощь?</h5>
+            </div>
+            <div class="card-body">
+                <p class="mb-2"><i class="bi bi-telephone me-2"></i>{{ settings.INSTITUTION_PHONE }}</p>
+                <p class="mb-2"><i class="bi bi-envelope me-2"></i>{{ settings.INSTITUTION_EMAIL }}</p>
+                <p class="mb-0"><i class="bi bi-geo-alt me-2"></i>{{ settings.INSTITUTION_ADDRESS }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

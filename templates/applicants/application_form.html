@@ -1,0 +1,451 @@
+{% extends "base_public.html" %}
+{% load static %}
+
+{% block title %}Подать заявку - {{ settings.INSTITUTION_NAME }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3">Подать заявку на поступление</h1>
+        <p class="lead mb-0">Заполните форму для подачи заявки в {{ settings.INSTITUTION_NAME }}</p>
+    </div>
+</section>
+
+<!-- Content Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0"><i class="bi bi-file-earmark-plus me-2"></i>Форма подачи заявки</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle me-2"></i>
+                            <strong>Внимание!</strong> Поля, отмеченные звездочкой (<span class="text-danger">*</span>), обязательны для заполнения.
+                            После отправки заявки вы получите номер заявки для отслеживания статуса.
+                        </div>
+                        
+                        <form method="post" enctype="multipart/form-data" id="applicationForm">
+                            {% csrf_token %}
+                            
+                            <ul class="nav nav-tabs mb-4" id="applicationTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="personal-tab" data-bs-toggle="tab" data-bs-target="#personal">
+                                        <i class="bi bi-person me-1"></i>Личные данные
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact">
+                                        <i class="bi bi-telephone me-1"></i>Контакты
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="passport-tab" data-bs-toggle="tab" data-bs-target="#passport">
+                                        <i class="bi bi-file-earmark-text me-1"></i>Паспорт
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="education-tab" data-bs-toggle="tab" data-bs-target="#education">
+                                        <i class="bi bi-mortarboard me-1"></i>Образование
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="scores-tab" data-bs-toggle="tab" data-bs-target="#scores">
+                                        <i class="bi bi-graph-up me-1"></i>Баллы
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="speciality-tab" data-bs-toggle="tab" data-bs-target="#speciality">
+                                        <i class="bi bi-book me-1"></i>Специальность
+                                    </button>
+                                </li>
+                            </ul>
+                            
+                            <div class="tab-content" id="applicationTabsContent">
+                                <!-- Личные данные -->
+                                <div class="tab-pane fade show active" id="personal" role="tabpanel">
+                                    <div class="row mb-3">
+                                        <div class="col-md-4">
+                                            <label class="form-label">Фамилия <span class="text-danger">*</span></label>
+                                            {{ form.last_name }}
+                                            {% if form.last_name.errors %}
+                                            <div class="text-danger">{{ form.last_name.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Имя <span class="text-danger">*</span></label>
+                                            {{ form.first_name }}
+                                            {% if form.first_name.errors %}
+                                            <div class="text-danger">{{ form.first_name.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Отчество</label>
+                                            {{ form.middle_name }}
+                                            {% if form.middle_name.errors %}
+                                            <div class="text-danger">{{ form.middle_name.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Дата рождения <span class="text-danger">*</span></label>
+                                            {{ form.birth_date }}
+                                            {% if form.birth_date.errors %}
+                                            <div class="text-danger">{{ form.birth_date.errors }}</div>
+                                            {% endif %}
+                                            <small class="text-muted">Минимальный возраст: 14 лет</small>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Пол <span class="text-danger">*</span></label>
+                                            {{ form.gender }}
+                                            {% if form.gender.errors %}
+                                            <div class="text-danger">{{ form.gender.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Контакты -->
+                                <div class="tab-pane fade" id="contact" role="tabpanel">
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Телефон <span class="text-danger">*</span></label>
+                                            {{ form.phone }}
+                                            {% if form.phone.errors %}
+                                            <div class="text-danger">{{ form.phone.errors }}</div>
+                                            {% endif %}
+                                            <small class="text-muted">Формат: +79991234567</small>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Email <span class="text-danger">*</span></label>
+                                            {{ form.email }}
+                                            {% if form.email.errors %}
+                                            <div class="text-danger">{{ form.email.errors }}</div>
+                                            {% endif %}
+                                            <small class="text-muted">На этот email будут приходить уведомления</small>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Город <span class="text-danger">*</span></label>
+                                            {{ form.city }}
+                                            {% if form.city.errors %}
+                                            <div class="text-danger">{{ form.city.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Адрес проживания <span class="text-danger">*</span></label>
+                                            {{ form.address }}
+                                            {% if form.address.errors %}
+                                            <div class="text-danger">{{ form.address.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Паспорт -->
+                                <div class="tab-pane fade" id="passport" role="tabpanel">
+                                    <div class="row mb-3">
+                                        <div class="col-md-4">
+                                            <label class="form-label">Серия паспорта <span class="text-danger">*</span></label>
+                                            {{ form.passport_series }}
+                                            {% if form.passport_series.errors %}
+                                            <div class="text-danger">{{ form.passport_series.errors }}</div>
+                                            {% endif %}
+                                            <small class="text-muted">4 цифры</small>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Номер паспорта <span class="text-danger">*</span></label>
+                                            {{ form.passport_number }}
+                                            {% if form.passport_number.errors %}
+                                            <div class="text-danger">{{ form.passport_number.errors }}</div>
+                                            {% endif %}
+                                            <small class="text-muted">6 цифр</small>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Дата выдачи <span class="text-danger">*</span></label>
+                                            {{ form.passport_issued_date }}
+                                            {% if form.passport_issued_date.errors %}
+                                            <div class="text-danger">{{ form.passport_issued_date.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">Кем выдан <span class="text-danger">*</span></label>
+                                        {{ form.passport_issued_by }}
+                                        {% if form.passport_issued_by.errors %}
+                                        <div class="text-danger">{{ form.passport_issued_by.errors }}</div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                
+                                <!-- Образование -->
+                                <div class="tab-pane fade" id="education" role="tabpanel">
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Название школы/колледжа <span class="text-danger">*</span></label>
+                                            {{ form.school_name }}
+                                            {% if form.school_name.errors %}
+                                            <div class="text-danger">{{ form.school_name.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Год окончания <span class="text-danger">*</span></label>
+                                            {{ form.graduation_year }}
+                                            {% if form.graduation_year.errors %}
+                                            <div class="text-danger">{{ form.graduation_year.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Документ об образовании <span class="text-danger">*</span></label>
+                                            {{ form.education_document }}
+                                            {% if form.education_document.errors %}
+                                            <div class="text-danger">{{ form.education_document.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Номер документа <span class="text-danger">*</span></label>
+                                            {{ form.document_number }}
+                                            {% if form.document_number.errors %}
+                                            <div class="text-danger">{{ form.document_number.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Баллы ЕГЭ -->
+                                <div class="tab-pane fade" id="scores" role="tabpanel">
+                                    <div class="row mb-3">
+                                        <div class="col-md-4">
+                                            <label class="form-label">Математика <span class="text-danger">*</span></label>
+                                            {{ form.math_score }}
+                                            {% if form.math_score.errors %}
+                                            <div class="text-danger">{{ form.math_score.errors }}</div>
+                                            {% endif %}
+                                            <small class="text-muted">0-100 баллов</small>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Русский язык <span class="text-danger">*</span></label>
+                                            {{ form.russian_score }}
+                                            {% if form.russian_score.errors %}
+                                            <div class="text-danger">{{ form.russian_score.errors }}</div>
+                                            {% endif %}
+                                            <small class="text-muted">0-100 баллов</small>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label class="form-label">Физика</label>
+                                            {{ form.physics_score }}
+                                            {% if form.physics_score.errors %}
+                                            <div class="text-danger">{{ form.physics_score.errors }}</div>
+                                            {% endif %}
+                                            <small class="text-muted">0-100 баллов</small>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Информатика</label>
+                                            {{ form.informatics_score }}
+                                            {% if form.informatics_score.errors %}
+                                            <div class="text-danger">{{ form.informatics_score.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Химия</label>
+                                            {{ form.chemistry_score }}
+                                            {% if form.chemistry_score.errors %}
+                                            <div class="text-danger">{{ form.chemistry_score.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="alert alert-light">
+                                        <h6 class="fw-bold mb-2"><i class="bi bi-calculator me-2"></i>Суммарный балл</h6>
+                                        <p class="mb-0">Будет автоматически рассчитан после отправки заявки.</p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Специальность -->
+                                <div class="tab-pane fade" id="speciality" role="tabpanel">
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Выберите специальность <span class="text-danger">*</span></label>
+                                            {{ form.speciality }}
+                                            {% if form.speciality.errors %}
+                                            <div class="text-danger">{{ form.speciality.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Форма обучения <span class="text-danger">*</span></label>
+                                            {{ form.funding_type }}
+                                            {% if form.funding_type.errors %}
+                                            <div class="text-danger">{{ form.funding_type.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="card bg-light mb-3">
+                                        <div class="card-body">
+                                            <h6 class="card-title"><i class="bi bi-info-circle me-2"></i>Льготные категории</h6>
+                                            <div class="form-check mb-2">
+                                                {{ form.has_medal }}
+                                                <label class="form-check-label">Имею золотую/серебряную медаль</label>
+                                            </div>
+                                            <div class="form-check mb-2">
+                                                {{ form.is_orphan }}
+                                                <label class="form-check-label">Являюсь сиротой или ребенком, оставшимся без попечения родителей</label>
+                                            </div>
+                                            <div class="form-check mb-2">
+                                                {{ form.is_disabled }}
+                                                <label class="form-check-label">Являюсь инвалидом</label>
+                                            </div>
+                                            <div class="form-check">
+                                                {{ form.is_priority }}
+                                                <label class="form-check-label">Отношусь к другой приоритетной категории</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">Комментарий для приемной комиссии</label>
+                                        {{ form.applicant_comment }}
+                                        {% if form.applicant_comment.errors %}
+                                        <div class="text-danger">{{ form.applicant_comment.errors }}</div>
+                                        {% endif %}
+                                        <small class="text-muted">Дополнительная информация, которую вы хотели бы сообщить приемной комиссии</small>
+                                    </div>
+                                    
+                                    <div class="form-check mb-4">
+                                        <input class="form-check-input" type="checkbox" value="" id="consentCheck" required>
+                                        <label class="form-check-label" for="consentCheck">
+                                            <strong class="text-danger">*</strong> Я даю согласие на обработку моих персональных данных в соответствии с 
+                                            <a href="#" class="text-primary text-decoration-none" data-bs-toggle="modal" data-bs-target="#privacyModal">
+                                                Политикой конфиденциальности
+                                            </a>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <a href="{% url 'home' %}" class="btn btn-secondary me-md-2">
+                                    <i class="bi bi-house-door me-1"></i>Отмена
+                                </a>
+                                <button type="submit" class="btn btn-success" id="submitBtn">
+                                    <i class="bi bi-check-circle me-1"></i>Подать заявку
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="alert alert-warning mt-4">
+                    <h6 class="fw-bold mb-2"><i class="bi bi-exclamation-triangle me-2"></i>Важно!</h6>
+                    <ul class="mb-0">
+                        <li>После отправки заявки вы получите номер заявки для отслеживания статуса</li>
+                        <li>Проверяйте почту для получения уведомлений о статусе вашей заявки</li>
+                        <li>При одобрении заявки на вашу почту будут высланы логин и пароль для входа в личный кабинет</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Privacy Modal -->
+<div class="modal fade" id="privacyModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-shield-lock me-2"></i>Политика конфиденциальности</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <h6 class="fw-bold mb-3">Сбор и использование персональных данных</h6>
+                <p>Настоящим я, субъект персональных данных, даю согласие {{ settings.INSTITUTION_NAME }} (далее — Оператор) на обработку моих персональных данных, указанных в заявлении о приеме.</p>
+                
+                <h6 class="fw-bold mb-3 mt-4">Цели обработки</h6>
+                <ul>
+                    <li>Осуществление образовательной деятельности</li>
+                    <li>Ведение учета абитуриентов</li>
+                    <li>Формирование конкурсных списков</li>
+                    <li>Издание приказов о зачислении</li>
+                    <li>Отправка уведомлений о статусе заявки</li>
+                </ul>
+                
+                <h6 class="fw-bold mb-3 mt-4">Срок действия согласия</h6>
+                <p>Согласие действует в течение всего периода обучения и 5 лет после его окончания.</p>
+                
+                <h6 class="fw-bold mb-3 mt-4">Права субъекта персональных данных</h6>
+                <p>Я имею право на получение информации, касающейся обработки моих персональных данных, а также право требовать их уточнения, блокирования или уничтожения в случае неправомерной обработки.</p>
+                
+                <div class="alert alert-info mt-3">
+                    <p class="mb-0">Полный текст Политики конфиденциальности доступен на сайте колледжа в разделе «Документы».</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Валидация суммарного балла при вводе
+        const scoreFields = ['id_math_score', 'id_russian_score', 'id_physics_score', 'id_informatics_score', 'id_chemistry_score'];
+        const submitBtn = document.getElementById('submitBtn');
+        const consentCheck = document.getElementById('consentCheck');
+        const form = document.getElementById('applicationForm');
+        
+        function validateForm() {
+            let isValid = true;
+            
+            // Проверка обязательных полей
+            const requiredFields = form.querySelectorAll('[required]');
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                }
+            });
+            
+            // Проверка согласия
+            if (!consentCheck.checked) {
+                isValid = false;
+            }
+            
+            submitBtn.disabled = !isValid;
+        }
+        
+        // События для валидации
+        scoreFields.forEach(fieldId => {
+            const field = document.getElementById(fieldId);
+            if (field) {
+                field.addEventListener('input', function() {
+                    let value = parseInt(this.value) || 0;
+                    if (value < 0) value = 0;
+                    if (value > 100) value = 100;
+                    this.value = value;
+                });
+            }
+        });
+        
+        // Валидация при вводе
+        form.addEventListener('input', validateForm);
+        consentCheck.addEventListener('change', validateForm);
+        
+        // Изначальная валидация
+        validateForm();
+    });
+</script>
+{% endblock %}

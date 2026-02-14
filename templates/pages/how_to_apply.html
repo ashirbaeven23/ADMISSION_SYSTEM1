@@ -1,0 +1,298 @@
+{% extends "base_public.html" %}
+{% load static %}
+
+{% block title %}Как поступить - {{ settings.INSTITUTION_NAME }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3">Как поступить</h1>
+        <p class="lead mb-0">Пошаговая инструкция для абитуриентов</p>
+    </div>
+</section>
+
+<!-- Content Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="alert alert-info">
+                    <h5 class="fw-bold mb-2"><i class="bi bi-info-circle me-2"></i>Важная информация</h5>
+                    <p class="mb-0">Прием документов на 2026/2027 учебный год начинается с 20 июня 2026 года. Рекомендуем подавать заявку заранее, так как количество мест ограничено.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="fw-bold mb-4 text-center">Пошаговая инструкция</h2>
+                
+                <div class="row">
+                    <div class="col-md-3 mb-4">
+                        <div class="card h-100 text-center border-primary">
+                            <div class="card-body">
+                                <div class="display-1 fw-bold text-primary mb-3">1️⃣</div>
+                                <h5 class="card-title fw-bold mb-3">Выберите специальность</h5>
+                                <p class="card-text text-muted">Изучите все доступные специальности и выберите подходящую</p>
+                                <a href="{% url 'specialties' %}" class="btn btn-outline-primary btn-sm mt-2">
+                                    Посмотреть специальности
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3 mb-4">
+                        <div class="card h-100 text-center border-primary">
+                            <div class="card-body">
+                                <div class="display-1 fw-bold text-primary mb-3">2️⃣</div>
+                                <h5 class="card-title fw-bold mb-3">Подготовьте документы</h5>
+                                <p class="card-text text-muted">Соберите необходимый пакет документов для поступления</p>
+                                <button class="btn btn-outline-primary btn-sm mt-2" data-bs-toggle="modal" data-bs-target="#documentsModal">
+                                    Список документов
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3 mb-4">
+                        <div class="card h-100 text-center border-primary">
+                            <div class="card-body">
+                                <div class="display-1 fw-bold text-primary mb-3">3️⃣</div>
+                                <h5 class="card-title fw-bold mb-3">Подайте заявку</h5>
+                                <p class="card-text text-muted">Заполните онлайн-форму или подайте документы лично</p>
+                                <a href="{% url 'apply' %}" class="btn btn-outline-primary btn-sm mt-2">
+                                    Подать заявку
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3 mb-4">
+                        <div class="card h-100 text-center border-primary">
+                            <div class="card-body">
+                                <div class="display-1 fw-bold text-primary mb-3">4️⃣</div>
+                                <h5 class="card-title fw-bold mb-3">Дождитесь решения</h5>
+                                <p class="card-text text-muted">Получите уведомление о результате рассмотрения заявки</p>
+                                <a href="#" class="btn btn-outline-primary btn-sm mt-2 disabled">
+                                    Проверить статус
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="fw-bold mb-4 text-center">Необходимые документы</h2>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <h5 class="fw-bold mb-3"><i class="bi bi-file-earmark-text me-2"></i>Обязательные документы:</h5>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Паспорт (оригинал и копии)</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Аттестат/диплом об образовании (оригинал и копии)</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>СНИЛС (копия)</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>4 фотографии 3х4 см</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Медицинская справка по форме 086-у</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <h5 class="fw-bold mb-3"><i class="bi bi-file-earmark-plus me-2"></i>Дополнительные документы:</h5>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Сертификат о сдаче ЕГЭ (если есть)</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Документы, подтверждающие льготы (для льготных категорий)</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Рекомендательное письмо (по желанию)</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-info me-2"></i>Портфолио достижений (по желанию)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-warning">
+                            <h6 class="fw-bold mb-2"><i class="bi bi-exclamation-triangle me-2"></i>Внимание!</h6>
+                            <p class="mb-0">Все копии документов должны быть заверены нотариально или заверены специалистом приемной комиссии при предъявлении оригиналов.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mb-5">
+            <div class="col-12">
+                <h2 class="fw-bold mb-4 text-center">Сроки приема документов</h2>
+                
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-primary">
+                                    <tr>
+                                        <th>Период</th>
+                                        <th>Дата начала</th>
+                                        <th>Дата окончания</th>
+                                        <th>Примечания</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Прием документов</strong></td>
+                                        <td>20 июня 2026</td>
+                                        <td>15 августа 2026</td>
+                                        <td>Для всех форм обучения</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Вступительные испытания</strong></td>
+                                        <td>25 июня 2026</td>
+                                        <td>10 августа 2026</td>
+                                        <td>По расписанию</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Издание приказов о зачислении</strong></td>
+                                        <td>20 августа 2026</td>
+                                        <td>25 августа 2026</td>
+                                        <td>Бюджетные места</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Издание приказов о зачислении</strong></td>
+                                        <td>26 августа 2026</td>
+                                        <td>30 августа 2026</td>
+                                        <td>Контрактные места</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Начало занятий</strong></td>
+                                        <td colspan="2">1 сентября 2026</td>
+                                        <td>Торжественная линейка</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="alert alert-info mt-3">
+                            <h6 class="fw-bold mb-2"><i class="bi bi-calendar-check me-2"></i>Важно!</h6>
+                            <p class="mb-0">Рекомендуем подавать документы заранее, чтобы избежать очередей в последние дни приема.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-12">
+                <h2 class="fw-bold mb-4 text-center">Часто задаваемые вопросы</h2>
+                
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                Нужно ли сдавать ЕГЭ для поступления в колледж?
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                <p>Нет, для поступления в колледж сдавать ЕГЭ не требуется. Прием осуществляется на основании аттестата о среднем общем образовании или диплома о среднем профессиональном образовании.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                Есть ли общежитие для иногородних студентов?
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                <p>Да, колледж предоставляет общежитие для иногородних студентов. Проживание предоставляется на конкурсной основе. Стоимость проживания составляет 5000 руб./месяц.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                Можно ли учиться на заочной форме?
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                <p>Да, на некоторых специальностях доступна заочная форма обучения. Подробную информацию о формах обучения по каждой специальности можно узнать на странице специальностей или у специалистов приемной комиссии.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingFour">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                                Предоставляются ли льготы при поступлении?
+                            </button>
+                        </h2>
+                        <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                <p>Да, предусмотрены льготы для следующих категорий абитуриентов: сироты, инвалиды, победители олимпиад, медалисты. Для получения льгот необходимо предоставить соответствующие документы.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 bg-success text-white">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-4">Готовы подать заявку?</h2>
+        <p class="lead mb-4">Начните свой путь к успешной карьере прямо сейчас!</p>
+        <a href="{% url 'apply' %}" class="btn btn-light btn-lg px-5">
+            <i class="bi bi-pencil-square me-2"></i>Подать заявку онлайн
+        </a>
+    </div>
+</section>
+
+<!-- Documents Modal -->
+<div class="modal fade" id="documentsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-file-earmark-text me-2"></i>Список необходимых документов</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <h6 class="fw-bold mb-3">Обязательные документы:</h6>
+                <ol>
+                    <li class="mb-2">Паспорт гражданина РФ (оригинал для предъявления и копии страниц: 2, 3, регистрация)</li>
+                    <li class="mb-2">Документ об образовании (аттестат/диплом) с приложением (оригинал и копии)</li>
+                    <li class="mb-2">СНИЛС (копия)</li>
+                    <li class="mb-2">4 фотографии размером 3х4 см (цветные или черно-белые)</li>
+                    <li class="mb-2">Медицинская справка по форме 086-у (оригинал)</li>
+                    <li>Документы воинского учета (для юношей) - приписное свидетельство или военный билет</li>
+                </ol>
+                
+                <hr class="my-4">
+                
+                <h6 class="fw-bold mb-3">Дополнительные документы (при наличии):</h6>
+                <ul>
+                    <li class="mb-2">Сертификат о сдаче ЕГЭ</li>
+                    <li class="mb-2">Документы, подтверждающие льготы (для льготных категорий)</li>
+                    <li class="mb-2">Рекомендательное письмо с предыдущего места учебы</li>
+                    <li>Портфолио достижений (грамоты, дипломы, сертификаты)</li>
+                </ul>
+                
+                <div class="alert alert-info mt-3">
+                    <h6 class="fw-bold mb-2"><i class="bi bi-info-circle me-2"></i>Важно!</h6>
+                    <p class="mb-0">Все копии документов должны быть заверены нотариально или могут быть заверены специалистом приемной комиссии при предъявлении оригиналов.</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                <a href="{% url 'apply' %}" class="btn btn-primary">Подать заявку</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

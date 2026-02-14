@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block title %}Статистика - {{ settings.INSTITUTION_NAME }}{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="bi bi-bar-chart-line-fill me-2"></i>Статистика приемной кампании</h2>
+        <p class="text-muted">Аналитические данные и отчеты</p>
+    </div>
+</div>
+
+<!-- Main Statistics -->
+<div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="stat-card">
+            <div class="stat-icon text-primary">
+                <i class="bi bi-people-fill"></i>
+            </div>
+            <div class="stat-number">{{ total_applications }}</div>
+            <div class="stat-label">Всего заявок</div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="stat-card">
+            <div class="stat-icon text-success">
+                <i class="bi bi-check-circle-fill"></i>
+            </div>
+            <div class="stat-number">{{ approved }}</div>
+            <div class="stat-label">Одобрено</div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="stat-card">
+            <div class="stat-icon text-warning">
+                <i class="bi bi-clock-history"></i>
+            </div>
+            <div class="stat-number">{{ submitted }}</div>
+            <div class="stat-label">На проверке</div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="stat-card">
+            <div class="stat-icon text-info">
+                <i class="bi bi-file-earmark-text-fill"></i>
+            </div>
+            <div class="stat-number">{{ registered }}</div>
+            <div class="stat-label">Зарегистрировано</div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-xl-4 col-md-6 mb-3">
+        <div class="stat-card">
+            <div class="stat-icon text-info">
+                <i class="bi bi-file-earmark-text-fill"></i>
+            </div>
+            <div class="stat-number">{{ budget_count }}</div>
+            <div class="stat-label">Бюджетных мест</div>
+        </div>
+    </div>
+    
+    <div class="col-xl-4 col-md-6 mb-3">
+        <div class="stat-card">
+            <div class="stat-icon text-purple">
+                <i class="bi bi-cash-coin"></i>
+            </div>
+            <div class="stat-number">{{ contract_count }}</div>
+            <div class="stat-label">Контрактных мест</div>
+        </div>
+    </div>
+    
+    <div class="col-xl-4 col-md-6 mb-3">
+        <div class="stat-card">
+            <div class="stat-icon text-secondary">
+                <i class="bi bi-inbox-fill"></i>
+            </div>
+            <div class="stat-number">{{ rejected }}</div>
+            <div class="stat-label">Отклонено</div>
+        </div>
+    </div>
+</div>
+
+<!-- Average Scores -->
+<div class="row mb-4">
+    <div class="col-lg-4 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-calculator me-2"></i>Средние баллы
+            </div>
+            <div class="card-body">
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Математика</span>
+                        <strong>{{ avg_math }}</strong>
+                    </div>
+                    <div class="progress" style="height: 10px;">
+                        <div class="progress-bar bg-primary" role="progressbar" style="width: {{ avg_math|floatformat:0 }}%;"></div>
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Русский язык</span>
+                        <strong>{{ avg_russian }}</strong>
+                    </div>
+                    <div class="progress" style="height: 10px;">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: {{ avg_russian|floatformat:0 }}%;"></div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span><strong>Суммарный</strong></span>
+                        <strong class="fs-4 text-primary">{{ avg_total }}</strong>
+                    </div>
+                    <div class="progress" style="height: 15px;">
+                        <div class="progress-bar bg-warning" role="progressbar" style="width: {{ avg_total|floatformat:0 }}%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Specialities Statistics -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-book-fill me-2"></i>Статистика по специальностям</span>
+            </div>
+            <div class="card-body">
+                {% if specialities_stats %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Специальность</th>
+                                <th class="text-center">Всего</th>
+                                <th class="text-center">Одобрено</th>
+                                <th class="text-center">Бюджет занято</th>
+                                <th class="text-center">Бюджет свободно</th>
+                                <th class="text-center">Контракт занято</th>
+                                <th class="text-center">Контракт свободно</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for stat in specialities_stats %}
+                            <tr>
+                                <td>
+                                    <strong>{{ stat.speciality.code }}</strong><br>
+                                    <small class="text-muted">{{ stat.speciality.name }}</small>
+                                </td>
+                                <td class="text-center"><span class="badge bg-primary">{{ stat.total }}</span></td>
+                                <td class="text-center"><span class="badge bg-success">{{ stat.approved }}</span></td>
+                                <td class="text-center">{{ stat.budget_filled }}</td>
+                                <td class="text-center">
+                                    {% if stat.budget_available > 0 %}
+                                    <span class="badge bg-success">{{ stat.budget_available }}</span>
+                                    {% else %}
+                                    <span class="badge bg-danger">0</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-center">{{ stat.contract_filled }}</td>
+                                <td class="text-center">
+                                    {% if stat.contract_available > 0 %}
+                                    <span class="badge bg-info">{{ stat.contract_available }}</span>
+                                    {% else %}
+                                    <span class="badge bg-danger">0</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center text-muted py-3">
+                    Нет данных для отображения
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

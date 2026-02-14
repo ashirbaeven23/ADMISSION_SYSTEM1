@@ -1,0 +1,144 @@
+{% extends "base_public.html" %}
+{% load static %}
+
+{% block title %}Проверить статус заявки - {{ settings.INSTITUTION_NAME }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3">Проверить статус заявки</h1>
+        <p class="lead mb-0">Введите номер заявки или email для проверки статуса</p>
+    </div>
+</section>
+
+<!-- Content Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0"><i class="bi bi-search me-2"></i>Поиск заявки</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="get" action="{% url 'check_status' %}" class="mb-4">
+                            <div class="row g-3">
+                                <div class="col-md-8">
+                                    <label class="form-label">Номер заявки</label>
+                                    <input type="text" name="number" class="form-control" placeholder="APP-20260210-ABC123" value="{{ request.GET.number }}">
+                                </div>
+                                <div class="col-md-4 d-flex align-items-end">
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        <i class="bi bi-search me-1"></i>Найти
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="text-center mt-3">
+                                <span class="text-muted">или</span>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-8">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" name="email" class="form-control" placeholder="example@email.com" value="{{ request.GET.email }}">
+                                </div>
+                                <div class="col-md-4 d-flex align-items-end">
+                                    <button type="submit" class="btn btn-outline-primary w-100">
+                                        <i class="bi bi-envelope me-1"></i>Найти по email
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                        
+                        {% if application %}
+                        <div class="card border-{{ application.get_status_badge_class|cut:'badge bg-'|cut:' text-dark' }}">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div>
+                                        <h5 class="fw-bold mb-1">Заявка #{{ application.application_number }}</h5>
+                                        <p class="text-muted mb-0">{{ application.get_full_name }}</p>
+                                    </div>
+                                    <span class="{{ application.get_status_badge_class }} fs-6 px-3 py-1">
+                                        {{ application.get_status_display }}
+                                    </span>
+                                </div>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <p class="mb-1"><strong>Специальность:</strong></p>
+                                        <p class="text-muted mb-0">{{ application.speciality.code }} - {{ application.speciality.name }}</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p class="mb-1"><strong>Форма обучения:</strong></p>
+                                        <p class="text-muted mb-0">
+                                            {% if application.funding_type == 'budget' %}
+                                            <span class="badge bg-success">Бюджет</span>
+                                            {% else %}
+                                            <span class="badge bg-info text-dark">Контракт</span>
+                                            {% endif %}
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <p class="mb-1"><strong>Баллы:</strong></p>
+                                        <p class="text-muted mb-0">Математика: {{ application.math_score }}, Русский: {{ application.russian_score }}, Итого: {{ application.total_score }}</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p class="mb-1"><strong>Дата подачи:</strong></p>
+                                        <p class="text-muted mb-0">{{ application.created_at|date:"d.m.Y H:i" }}</p>
+                                    </div>
+                                </div>
+                                
+                                {% if application.admin_comment %}
+                                <div class="alert alert-info mb-3">
+                                    <h6 class="fw-bold mb-1"><i class="bi bi-chat-dots me-2"></i>Комментарий комиссии:</h6>
+                                    <p class="mb-0">{{ application.admin_comment }}</p>
+                                </div>
+                                {% endif %}
+                                
+                                <div class="alert alert-light mb-0">
+                                    <h6 class="fw-bold mb-2"><i class="bi bi-info-circle me-2"></i>Что означает статус?</h6>
+                                    <ul class="mb-0 small">
+                                        <li><strong>Подана</strong> — заявка получена, ожидает проверки</li>
+                                        <li><strong>На проверке</strong> — специалист проверяет документы</li>
+                                        <li><strong>Одобрена</strong> — заявка одобрена, готовится регистрация</li>
+                                        <li><strong>Зарегистрирована</strong> — создан личный кабинет, данные для входа отправлены на почту</li>
+                                        <li><strong>Отклонена</strong> — заявка отклонена с указанием причины</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        {% elif request.GET.number or request.GET.email %}
+                        <div class="alert alert-warning text-center">
+                            <i class="bi bi-exclamation-triangle me-2"></i>
+                            Заявка с указанными данными не найдена. Проверьте правильность номера или обратитесь в приемную комиссию.
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="card mt-4">
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-3"><i class="bi bi-question-circle me-2"></i>Не нашли свою заявку?</h5>
+                        <p>Возможные причины:</p>
+                        <ul>
+                            <li>Номер заявки введен неверно</li>
+                            <li>Заявка была подана менее 5 минут назад (ожидайте обработки)</li>
+                            <li>Произошла техническая ошибка при отправке</li>
+                        </ul>
+                        <p class="mb-0 mt-3">
+                            <strong>Что делать:</strong> обратитесь в приемную комиссию по телефону 
+                            <a href="tel:{{ settings.INSTITUTION_PHONE }}" class="text-primary text-decoration-none">
+                                {{ settings.INSTITUTION_PHONE }}
+                            </a>
+                            или посетите нас лично по адресу {{ settings.INSTITUTION_ADDRESS }}.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

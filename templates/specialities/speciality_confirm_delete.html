@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Удалить специальность{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Подтверждение удаления</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <i class="bi bi-info-circle me-2"></i>
+                    <strong>Внимание!</strong> Удаление специальности повлияет на все связанные заявки и абитуриентов.
+                </div>
+                
+                <div class="text-center mb-4">
+                    <div class="bg-danger text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px; font-size: 2rem;">
+                        {{ object.code|first }}
+                    </div>
+                    <h3 class="text-danger">{{ object.code }}</h3>
+                    <p class="mb-0">{{ object.name }}</p>
+                </div>
+                
+                <div class="alert alert-info">
+                    <i class="bi bi-people me-2"></i>
+                    <strong>Внимание:</strong> У этой специальности {{ object.applications.count }} заявок. 
+                    После удаления специальности эти заявки будут перенесены в архив или потребуется переназначить их на другую специальность.
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                        <button type="submit" class="btn btn-danger btn-lg px-5">
+                            <i class="bi bi-trash me-1"></i>Да, удалить
+                        </button>
+                        <a href="{% url 'applicants:speciality_list' %}" class="btn btn-secondary">Отмена</a>
+<form method="post" action="{% url 'applicants:speciality_delete' object.pk %}">
+                            <i class="bi bi-x-circle me-1"></i>Отмена
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

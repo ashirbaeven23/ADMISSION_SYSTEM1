@@ -1,0 +1,152 @@
+{% extends "base_public.html" %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}Специальности - {{ settings.INSTITUTION_NAME }}{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <h1 class="display-4 fw-bold mb-3">Специальности</h1>
+        <p class="lead mb-0">Выберите направление обучения, которое соответствует вашим интересам и целям</p>
+    </div>
+</section>
+
+<!-- Content Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle me-2"></i>
+                    <strong>Важно!</strong> При подаче заявки вы можете указать до 3 специальностей в порядке приоритета.
+                </div>
+                
+                {% for speciality in specialities %}
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h4 class="fw-bold mb-1">
+                                    <i class="bi bi-mortarboard-fill text-primary me-2"></i>{{ speciality.code }}
+                                </h4>
+                                <h5 class="text-primary mb-3">{{ speciality.name }}</h5>
+                            </div>
+                            <span class="badge bg-success fs-6">Активна</span>
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6 mb-3">
+                                <p class="mb-1">
+                                    <i class="bi bi-clock me-2"></i><strong>Срок обучения:</strong>
+                                </p>
+                                <p class="ms-4 text-muted">{{ speciality.duration_years }} года(лет)</p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <p class="mb-1">
+                                    <i class="bi bi-cash-coin me-2"></i><strong>Стоимость обучения:</strong>
+                                </p>
+                                <p class="ms-4 text-muted">
+                                    {% if speciality.tuition_fee > 0 %}
+                                    {{ speciality.tuition_fee|intcomma }} руб./год
+                                    {% else %}
+                                    Бесплатно (бюджет)
+                                    {% endif %}
+                                </p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <p class="mb-1">
+                                    <i class="bi bi-people me-2"></i><strong>Бюджетных мест:</strong>
+                                </p>
+                                <p class="ms-4">
+                                    <span class="badge bg-success">
+                                        {{ speciality.budget_available_count }} свободно из {{ speciality.budget_places }}
+                                    </span>
+                                </p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <p class="mb-1">
+                                    <i class="bi bi-file-earmark me-2"></i><strong>Контрактных мест:</strong>
+                                </p>
+                                <p class="ms-4">
+                                    <span class="badge bg-info">
+                                        {{ speciality.contract_available_count }} свободно из {{ speciality.contract_places }}
+                                    </span>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        {% if speciality.description %}
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-2"><i class="bi bi-info-circle me-2"></i>Описание:</h6>
+                            <p class="text-muted">{{ speciality.description }}</p>
+                        </div>
+                        {% endif %}
+                        
+                        <div class="alert alert-light mb-0">
+                            <h6 class="fw-bold mb-2">Что вы получите:</h6>
+                            <ul class="mb-0">
+                                <li>Современные знания и навыки по выбранной специальности</li>
+                                <li>Практический опыт на предприятиях-партнерах</li>
+                                <li>Диплом государственного образца</li>
+                                <li>Помощь в трудоустройстве после окончания</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="alert alert-warning text-center">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    Специальности временно недоступны. Пожалуйста, обратитесь в приемную комиссию.
+                </div>
+                {% endfor %}
+            </div>
+            
+            <div class="col-lg-4">
+                <div class="card sticky-top" style="top: 20px;">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="bi bi-lightbulb-fill me-2"></i>Полезная информация</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-3">Как выбрать специальность?</h6>
+                            <ol class="small">
+                                <li class="mb-2">Определите свои интересы и способности</li>
+                                <li class="mb-2">Изучите требования к профессии</li>
+                                <li class="mb-2">Узнайте о перспективах трудоустройства</li>
+                                <li class="mb-2">Посетите день открытых дверей</li>
+                            </ol>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <h6 class="fw-bold mb-3">Документы для поступления:</h6>
+                            <ul class="small mb-0">
+                                <li class="mb-1">Паспорт</li>
+                                <li class="mb-1">Аттестат/диплом</li>
+                                <li class="mb-1">СНИЛС</li>
+                                <li class="mb-1">4 фотографии 3х4</li>
+                                <li>Медицинская справка (форма 086-у)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="alert alert-primary">
+                            <h6 class="fw-bold mb-2"><i class="bi bi-question-circle me-2"></i>Есть вопросы?</h6>
+                            <p class="mb-2 small">Свяжитесь с нами:</p>
+                            <p class="mb-1 small"><i class="bi bi-telephone me-1"></i>{{ settings.INSTITUTION_PHONE }}</p>
+                            <p class="mb-0 small"><i class="bi bi-envelope me-1"></i>{{ settings.INSTITUTION_EMAIL }}</p>
+                        </div>
+                        
+                        <a href="{% url 'apply' %}" class="btn btn-success w-100 mb-2">
+                            <i class="bi bi-pencil-square me-2"></i>Подать заявку
+                        </a>
+                        <a href="{% url 'contacts' %}" class="btn btn-outline-primary w-100">
+                            <i class="bi bi-telephone me-2"></i>Контакты
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

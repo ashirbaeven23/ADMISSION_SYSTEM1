@@ -1,0 +1,210 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Панель управления - {{ settings.INSTITUTION_NAME }}{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="bi bi-speedometer2 me-2"></i>Панель управления</h2>
+        <p class="text-muted">Обзор текущей ситуации с приемной кампанией</p>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body text-center p-4">
+                <div class="display-4 fw-bold mb-2">{{ total_applications }}</div>
+                <div class="fs-5">Всего заявок</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="card bg-success text-white">
+            <div class="card-body text-center p-4">
+                <div class="display-4 fw-bold mb-2">{{ approved }}</div>
+                <div class="fs-5">Одобрено</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="card bg-warning text-dark">
+            <div class="card-body text-center p-4">
+                <div class="display-4 fw-bold mb-2">{{ submitted }}</div>
+                <div class="fs-5">На проверке</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="card bg-info text-white">
+            <div class="card-body text-center p-4">
+                <div class="display-4 fw-bold mb-2">{{ registered }}</div>
+                <div class="fs-5">Зарегистрировано</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body text-center p-4">
+                <div class="display-4 fw-bold text-primary mb-2">{{ budget_count }}</div>
+                <div class="fs-5">Бюджет</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body text-center p-4">
+                <div class="display-4 fw-bold text-success mb-2">{{ contract_count }}</div>
+                <div class="fs-5">Контракт</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body text-center p-4">
+                <div class="display-4 fw-bold text-warning mb-2">{{ avg_total }}</div>
+                <div class="fs-5">Средний балл</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body text-center p-4">
+                <div class="display-4 fw-bold text-danger mb-2">{{ rejected }}</div>
+                <div class="fs-5">Отклонено</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="row mb-4">
+    <div class="col-lg-8 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-bar-chart-fill me-2"></i>Статистика по специальностям
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Специальность</th>
+                                <th class="text-center">Всего</th>
+                                <th class="text-center">Одобрено</th>
+                                <th class="text-center">Бюджет</th>
+                                <th class="text-center">Контракт</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for stat in specialities_stats %}
+                            <tr>
+                                <td>
+                                    <strong>{{ stat.speciality.code }}</strong><br>
+                                    <small class="text-muted">{{ stat.speciality.name|truncatechars:25 }}</small>
+                                </td>
+                                <td class="text-center"><span class="badge bg-primary">{{ stat.total }}</span></td>
+                                <td class="text-center"><span class="badge bg-success">{{ stat.approved }}</span></td>
+                                <td class="text-center">{{ stat.speciality.budget_available }}</td>
+                                <td class="text-center">{{ stat.speciality.contract_available }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-people-fill me-2"></i>Топ-5 абитуриентов
+            </div>
+            <div class="card-body">
+                <div class="list-group">
+                    {% for applicant in top_applicants %}
+                    <a href="{% url 'application_detail' applicant.pk %}" class="list-group-item list-group-item-action">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>{{ applicant.last_name }} {{ applicant.first_name|first }}.</strong>
+                                {% if applicant.middle_name %}
+                                {{ applicant.middle_name|first }}.
+                                {% endif %}
+                                <br>
+                                <small class="text-muted">{{ applicant.speciality.code }}</small>
+                            </div>
+                            <span class="badge bg-warning text-dark fs-6">
+                                {{ applicant.total_score }} <i class="bi bi-star-fill"></i>
+                            </span>
+                        </div>
+                    </a>
+                    {% empty %}
+                    <div class="text-center text-muted py-3">
+                        Нет данных
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Applications -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-clock-history me-2"></i>Последние заявки</span>
+                <a href="{% url 'application_list' %}" class="btn btn-sm btn-primary">
+                    <i class="bi bi-list-ul"></i> Все заявки
+                </a>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>ФИО</th>
+                                <th>Специальность</th>
+                                <th>Баллы</th>
+                                <th>Статус</th>
+                                <th>Дата</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for application in recent_applications %}
+                            <tr>
+                                <td>
+                                    <strong>{{ application.last_name }} {{ application.first_name }}</strong>
+                                    {% if application.middle_name %}{{ application.middle_name }}{% endif %}
+                                </td>
+                                <td><small>{{ application.speciality.code }}</small></td>
+                                <td><span class="badge bg-primary">{{ application.total_score }}</span></td>
+                                <td>
+                                    <span class="{{ application.get_status_badge_class }} fs-7">
+                                        {{ application.get_status_display }}
+                                    </span>
+                                </td>
+                                <td><small>{{ application.created_at|date:"d.m.Y H:i" }}</small></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

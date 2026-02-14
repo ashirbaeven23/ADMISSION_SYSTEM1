@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}{% if object %}Редактировать{% else %}Добавить{% endif %} специальность{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12 d-flex justify-content-between align-items-center">
+        <div>
+            <h2>
+                <i class="bi bi-book-half me-2"></i>
+                {% if object %}Редактировать специальность{% else %}Добавить специальность{% endif %}
+            </h2>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="{% url 'applicants:speciality_list' %}">Специальности</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">
+                        {% if object %}Редактирование{% else %}Добавление{% endif %}
+                    </li>
+                </ol>
+            </nav>
+        </div>
+        <a href="{% url 'applicants:speciality_list' %}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Назад к списку
+        </a>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Код специальности <span class="text-danger">*</span></label>
+                        {{ form.code }}
+                        {% if form.code.errors %}
+                        <div class="text-danger">{{ form.code.errors }}</div>
+                        {% endif %}
+                        <small class="text-muted">Например: 09.03.01, 10.05.02</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Название специальности <span class="text-danger">*</span></label>
+                        {{ form.name }}
+                        {% if form.name.errors %}
+                        <div class="text-danger">{{ form.name.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Срок обучения (лет) <span class="text-danger">*</span></label>
+                            {{ form.duration_years }}
+                            {% if form.duration_years.errors %}
+                            <div class="text-danger">{{ form.duration_years.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Стоимость обучения (руб./год)</label>
+                            {{ form.tuition_fee }}
+                            {% if form.tuition_fee.errors %}
+                            <div class="text-danger">{{ form.tuition_fee.errors }}</div>
+                            {% endif %}
+                            <small class="text-muted">0 — для бесплатного обучения (бюджет)</small>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Бюджетных мест <span class="text-danger">*</span></label>
+                            {{ form.budget_places }}
+                            {% if form.budget_places.errors %}
+                            <div class="text-danger">{{ form.budget_places.errors }}</div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Контрактных мест <span class="text-danger">*</span></label>
+                            {{ form.contract_places }}
+                            {% if form.contract_places.errors %}
+                            <div class="text-danger">{{ form.contract_places.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Описание</label>
+                        {{ form.description }}
+                        {% if form.description.errors %}
+                        <div class="text-danger">{{ form.description.errors }}</div>
+                        {% endif %}
+                        <small class="text-muted">Необязательное поле</small>
+                    </div>
+                    
+                    <div class="form-check mb-4">
+                        {{ form.is_active }}
+                        <label class="form-check-label" for="{{ form.is_active.id_for_label }}">
+                            Активна (отображается абитуриентам)
+                        </label>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save me-1"></i>Сохранить
+                        </button>
+                        <a href="{% url 'applicants:speciality_list' %}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle me-1"></i>Отмена
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

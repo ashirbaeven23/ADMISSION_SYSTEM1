@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Обработка заявки #{{ application.application_number }}{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="bi bi-check-circle me-2"></i>Обработка заявки #{{ application.application_number }}</h2>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'application_list' %}">Список заявок</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'application_detail' application.pk %}">{{ application.get_full_name }}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Обработка</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-file-earmark-check me-2"></i>Проверка заявки</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info mb-4">
+                    <h5 class="fw-bold mb-2"><i class="bi bi-info-circle me-2"></i>Информация</h5>
+                    <p class="mb-0">
+                        Абитуриент: <strong>{{ application.get_full_name }}</strong><br>
+                        Специальность: <strong>{{ application.speciality.code }} - {{ application.speciality.name }}</strong><br>
+                        Суммарный балл: <strong>{{ application.total_score }}</strong>
+                    </p>
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Текущий статус: 
+                            <span class="{{ application.get_status_badge_class }} fs-7 ms-2">
+                                {{ application.get_status_display }}
+                            </span>
+                        </label>
+                        {{ form.status }}
+                        {% if form.status.errors %}
+                        <div class="text-danger mt-1">{{ form.status.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Комментарий для абитуриента</label>
+                        {{ form.admin_comment }}
+                        {% if form.admin_comment.errors %}
+                        <div class="text-danger mt-1">{{ form.admin_comment.errors }}</div>
+                        {% endif %}
+                        <small class="text-muted">
+                            Этот комментарий будет отправлен абитуриенту по email при изменении статуса.
+                        </small>
+                    </div>
+                    
+                    <div class="alert alert-warning mb-4">
+                        <h6 class="fw-bold mb-2"><i class="bi bi-exclamation-triangle me-2"></i>Важно!</h6>
+                        <ul class="mb-0">
+                            <li>При выборе статуса <strong>"Одобрена"</strong> система автоматически создаст учетную запись абитуриента и отправит данные для входа на его почту.</li>
+                            <li>При выборе статуса <strong>"Отклонена"</strong> укажите причину отклонения в комментарии.</li>
+                            <li>Статус <strong>"На доработку"</strong> позволит абитуриенту исправить ошибки и повторно отправить заявку.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'application_detail' application.pk %}" class="btn btn-secondary me-md-2">
+                            <i class="bi bi-arrow-left me-1"></i>Отмена
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save me-1"></i>Сохранить изменения
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-header bg-light">
+                <h5 class="mb-0"><i class="bi bi-file-earmark-text me-2"></i>История изменений</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item">
+                        <small class="text-muted">Создана:</small>
+                        <div>{{ application.created_at|date:"d.m.Y H:i" }} — {{ application.get_full_name }}</div>
+                    </li>
+                    <li class="list-group-item">
+                        <small class="text-muted">Последнее изменение:</small>
+                        <div>{{ application.updated_at|date:"d.m.Y H:i" }} 
+                            {% if application.reviewed_by %}— {{ application.reviewed_by.get_full_name }}{% endif %}
+                        </div>
+                    </li>
+                    <li class="list-group-item">
+                        <small class="text-muted">Статус:</small>
+                        <div>
+                            <span class="{{ application.get_status_badge_class }} fs-7">
+                                {{ application.get_status_display }}
+                            </span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
