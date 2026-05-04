@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Загрузка документа - {{ settings.INSTITUTION_NAME }}{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2><i class="bi bi-file-earmark-arrow-up me-2"></i>Загрузка документа</h2>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'applicants:application_list' %}">Список заявок</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'applicants:application_detail' application.pk %}">{{ application.get_full_name }}</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Загрузка документа</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-file-earmark-plus me-2"></i>Новый документ</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info mb-4">
+                    <h6 class="fw-bold mb-2"><i class="bi bi-info-circle me-2"></i>Информация</h6>
+                    <p class="mb-0">Загрузите документ, относящийся к заявке <strong>{{ application.application_number }}</strong> ({{ application.get_full_name }}).</p>
+                </div>
+                
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Тип документа <span class="text-danger">*</span></label>
+                        {{ form.document_type }}
+                        {% if form.document_type.errors %}
+                        <div class="text-danger mt-1">{{ form.document_type.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Файл документа <span class="text-danger">*</span></label>
+                        {{ form.file }}
+                        {% if form.file.errors %}
+                        <div class="text-danger mt-1">{{ form.file.errors }}</div>
+                        {% endif %}
+                        <small class="text-muted">
+                            Разрешенные форматы: PDF, JPG, JPEG, PNG, DOC, DOCX<br>
+                            Максимальный размер: 50 МБ
+                        </small>
+                    </div>
+                    
+                    <div class="mb-3 form-check">
+                        {{ form.is_verified }}
+                        <label class="form-check-label" for="{{ form.is_verified.id_for_label }}">
+                            Документ проверен
+                        </label>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'applicants:application_detail' application.pk %}" class="btn btn-secondary me-md-2">
+                            <i class="bi bi-arrow-left me-1"></i>Отмена
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-upload me-1"></i>Загрузить документ
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

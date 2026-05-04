@@ -382,14 +382,12 @@ def enroll_applicant(request, pk):
             return redirect('applicants:application_detail', pk=pk)
     
     if request.method == 'POST':
-        # Зачисляем абитуриента
+        # Переводим заявку в статус "зачислен"
         application.status = 'registered'
-        application.enrolled_at = timezone.now()
-        application.enrolled_by = request.user
         application.save()
         
         messages.success(
-            request, 
+            request,
             f'Абитуриент {application.last_name} {application.first_name} успешно зачислен!'
         )
         return redirect('applicants:application_detail', pk=pk)

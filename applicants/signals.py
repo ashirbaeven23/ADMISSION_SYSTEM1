@@ -12,17 +12,18 @@ import logging
 logger = logging.getLogger(__name__)
 
 @receiver(post_save, sender='applicants.Application')
-def create_user_on_approval(sender, instance, created, **kwargs):
+def create_user_on_registration(sender, instance, created, **kwargs):
     """
-    Автоматическое создание пользователя при одобрении заявки
+    Автоматическое создание пользователя при зачислении абитуриента
+    (когда заявка переведена в статус 'registered').
     """
     # Логируем каждое сохранение для отладки
     logger.info(f"Сигнал сработал для заявки #{instance.application_number}, created={created}, status={instance.status}")
     
-    # Проверяем, что заявка была ОДОБРЕНА (статус 'approved')
+    # Проверяем, что абитуриент ЗАЧИСЛЕН (статус 'registered')
     # и что пользователь еще не создан
-    if instance.status == 'approved' and not hasattr(instance, 'registered_user'):
-        logger.info(f"Обнаружена одобренная заявка #{instance.application_number}, создаем пользователя...")
+    if instance.status == 'registered' and not hasattr(instance, 'registered_user'):
+        logger.info(f"Обнаружена зачисленная заявка #{instance.application_number}, создаем пользователя...")
         
         # Генерируем логин
         base_username = f"{instance.last_name.lower()}.{instance.first_name.lower()}"
@@ -67,12 +68,6 @@ def create_user_on_approval(sender, instance, created, **kwargs):
             
             # Отправляем email
             send_registration_email(instance, username, password)
-            
-            # Обновляем статус заявки на 'registered'
-            # Используем update() чтобы избежать повторного срабатывания сигнала
-            from .models import Application
-            Application.objects.filter(pk=instance.pk).update(status='registered')
-            logger.info(f"Статус заявки #{instance.application_number} изменен на 'registered'")
             
             print(f"\n✅ АВТОМАТИЧЕСКАЯ РЕГИСТРАЦИЯ ЗАВЕРШЕНА!")
             print(f"   Заявка: #{instance.application_number}")
